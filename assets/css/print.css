@@ -461,3 +461,37 @@
     text-decoration: underline !important;
   }
 }
+
+
+/* Compact training layout for PDF */
+@media print {
+  #training-list {
+    display: block !important;
+    font-size: 0 !important;
+  }
+
+  #training-list > li {
+    display: inline-block !important;
+    vertical-align: top !important;
+    width: 49% !important;
+    margin: 0 0 7px !important;
+    font-size: 9.5pt !important;
+    box-sizing: border-box !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #training-list > li:first-child {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #training-list > li:nth-child(3) {
+    margin-left: 2% !important;
+  }
+
+  #training-list .entry {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
