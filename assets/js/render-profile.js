@@ -1,4 +1,4 @@
-/* Опыт работы и повышение квалификации.
+/* Опыт работы, дополнительное обучение и практикумы.
  * Карточки открываются в той же модалке, что и проекты, и могут
  * содержать материалы и благодарности (details.materials / details.thanks).
  */
@@ -27,6 +27,17 @@ function entryCard(entry, eyebrow) {
   if (entry.subtitle) {
     article.append(el("p", "entry__subtitle", entry.subtitle));
   }
+  if (entry.company_description) {
+    article.append(el("p", "entry__company", entry.company_description));
+  }
+  if (entry.company_url) {
+    const website = el("a", "entry__cert", new URL(entry.company_url).hostname.replace(/^www\./, "") + " ↗");
+    website.href = entry.company_url;
+    website.target = "_blank";
+    website.rel = "noopener noreferrer";
+    article.append(website);
+  }
+
   if (entry.summary) {
     article.append(el("p", "entry__summary", entry.summary));
   }
@@ -104,7 +115,7 @@ async function init() {
 
   try {
     const training = await loadJson("data/training.json");
-    mount("training-list", training, "Повышение квалификации");
+    mount("training-list", training, "Дополнительное обучение и практикумы");
   } catch (error) {
     console.error("Не удалось загрузить курсы:", error);
     showError("training-list", "Курсы не загрузились. Проверь JSON и запусти локальный сервер.");

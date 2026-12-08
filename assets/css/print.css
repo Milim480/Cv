@@ -425,6 +425,14 @@
     margin: 1px 0 3px !important;
   }
 
+    .entry__company {
+    font-size: 8pt !important;
+    font-style: italic !important;
+    color: #64748b !important;
+    margin: 0 0 4px !important;
+    line-height: 1.3 !important;
+  }
+  
   .entry__summary {
     font-size: 8.3pt !important;
     color: #475569 !important;
@@ -451,5 +459,39 @@
     font-weight: 600 !important;
     color: #0369a1 !important;
     text-decoration: underline !important;
+  }
+}
+
+
+/* Compact training layout for PDF */
+@media print {
+  #training-list {
+    display: block !important;
+    font-size: 0 !important;
+  }
+
+  #training-list > li {
+    display: inline-block !important;
+    vertical-align: top !important;
+    width: 49% !important;
+    margin: 0 0 7px !important;
+    font-size: 9.5pt !important;
+    box-sizing: border-box !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  #training-list > li:first-child {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #training-list > li:nth-child(3) {
+    margin-left: 2% !important;
+  }
+
+  #training-list .entry {
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 }
