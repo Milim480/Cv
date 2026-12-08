@@ -27,6 +27,10 @@ function entryCard(entry, eyebrow) {
   if (entry.subtitle) {
     article.append(el("p", "entry__subtitle", entry.subtitle));
   }
+  if (entry.company_description) {
+    article.append(el("p", "entry__company", entry.company_description));
+  }
+
   if (entry.summary) {
     article.append(el("p", "entry__summary", entry.summary));
   }
